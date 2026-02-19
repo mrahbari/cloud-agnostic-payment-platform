@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'java-library'
+}
+
+group = 'com.payment'
+version = '1.0.0-SNAPSHOT'
+description = 'Local development adapters'
+
+dependencies {
+    // Common Module
+    api project(':common')
+
+    // Spring Kafka
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // Spring Data Redis
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // Testcontainers
+    testImplementation 'org.testcontainers:kafka:1.19.3'
+    testImplementation 'org.testcontainers:testcontainers:1.19.3'
+
+    // Caffeine for local caching
+    implementation 'com.github.ben-manes.caffeine:caffeine:3.1.8'
+
+    // Micrometer
+    implementation 'io.micrometer:micrometer-core'
+
+    // Jackson
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

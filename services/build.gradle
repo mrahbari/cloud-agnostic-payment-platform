@@ -1,0 +1,10 @@
+// Disable Spring Boot tasks for the services directory
+// This is just a container for service modules
+
+bootJar {
+    enabled = false
+}
+
+bootRun {
+    enabled = false
+}

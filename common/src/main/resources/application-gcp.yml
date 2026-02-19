@@ -1,0 +1,42 @@
+# GCP Profile Configuration
+# Active when SPRING_PROFILES_ACTIVE=gcp
+
+cloud:
+  provider: gcp
+  adapter:
+    secrets: secret-manager
+    messaging: pubsub
+    cache: memorystore
+    observability: cloud-monitoring
+
+# GCP Project
+gcp:
+  project-id: ${GCP_PROJECT_ID:my-project}
+
+# Redis (Memorystore)
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl: ${REDIS_SSL:true}
+
+# Kafka (Confluent or self-managed on GKE)
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+# Database (Cloud SQL PostgreSQL)
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payment_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+# Secrets from GCP Secret Manager
+secrets:
+  jwt:
+    source: gcp-secret-manager
+    name: jwt-secret
+  database:
+    source: gcp-secret-manager
+    name: database-credentials

@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'java-library'
+}
+
+group = 'com.payment'
+version = '1.0.0-SNAPSHOT'
+description = 'GCP cloud provider adapters'
+
+dependencies {
+    // Common Module
+    api project(':common')
+
+    // GCP Libraries
+    implementation platform('com.google.cloud:libraries-bom:26.32.0')
+    implementation 'com.google.cloud:google-cloud-secretmanager'
+    implementation 'com.google.cloud:google-cloud-pubsub'
+    implementation 'com.google.cloud:google-cloud-monitoring'
+
+    // Spring Kafka
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // Micrometer
+    implementation 'io.micrometer:micrometer-core'
+
+    // Jackson
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'java-library'
+}
+
+group = 'com.payment'
+version = '1.0.0-SNAPSHOT'
+description = 'Azure cloud provider adapters'
+
+dependencies {
+    // Common Module
+    api project(':common')
+
+    // Azure SDK
+    implementation platform('com.azure:azure-sdk-bom:1.2.20')
+    implementation 'com.azure:azure-security-keyvault-secrets'
+    implementation 'com.azure:azure-identity'
+    implementation 'com.azure:azure-messaging-servicebus'
+
+    // Spring Kafka
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // Micrometer
+    implementation 'io.micrometer:micrometer-core'
+
+    // Jackson
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

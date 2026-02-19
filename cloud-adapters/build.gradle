@@ -1,0 +1,18 @@
+// Cloud Adapters parent module
+// This is an aggregator module, not a runnable application
+
+plugins {
+    id 'java'
+    id 'java-library'
+}
+
+// Disable bootJar for this aggregator module
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+}
+
+// No dependencies - just aggregates submodules

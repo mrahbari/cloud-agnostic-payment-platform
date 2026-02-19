@@ -1,0 +1,221 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.1' apply false
+    id 'io.spring.dependency-management' version '1.1.4' apply false
+}
+
+allprojects {
+    group = 'com.payment'
+    version = '1.0.0-SNAPSHOT'
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    ext {
+        set('springBootVersion', '3.2.1')
+        set('springCloudVersion', '2023.0.0')
+        set('awsSdkVersion', '2.23.0')
+        set('kafkaVersion', '3.1.0')
+        set('postgresqlVersion', '42.7.1')
+        set('flywayVersion', '10.8.1')
+        set('jjwtVersion', '0.12.3')
+        set('resilience4jVersion', '2.2.0')
+        set('micrometerVersion', '1.12.1')
+        set('micrometerTracingVersion', '1.2.1')
+        set('lombokVersion', '1.18.30')
+        set('mapstructVersion', '1.5.5.Final')
+        set('testcontainersVersion', '1.19.3')
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+            mavenBom "software.amazon.awssdk:bom:${awsSdkVersion}"
+        }
+    }
+
+    dependencies {
+        // Spring Boot
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springframework.boot:spring-boot-starter-security'
+        implementation 'org.springframework.boot:spring-boot-starter-validation'
+        implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+        implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+        implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+        // Kafka
+        implementation 'org.springframework.kafka:spring-kafka'
+
+        // Resilience4j
+        implementation "io.github.resilience4j:resilience4j-spring-boot3:${resilience4jVersion}"
+        implementation "io.github.resilience4j:resilience4j-circuitbreaker:${resilience4jVersion}"
+        implementation "io.github.resilience4j:resilience4j-retry:${resilience4jVersion}"
+        implementation "io.github.resilience4j:resilience4j-bulkhead:${resilience4jVersion}"
+        implementation "io.github.resilience4j:resilience4j-ratelimiter:${resilience4jVersion}"
+
+        // Security
+        implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
+        runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+        runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+
+        // Database
+        implementation "org.postgresql:postgresql:${postgresqlVersion}"
+        implementation "org.flywaydb:flyway-core:${flywayVersion}"
+
+        // Observability
+        implementation "io.micrometer:micrometer-registry-prometheus:${micrometerVersion}"
+        implementation "io.micrometer:micrometer-tracing-bridge-otel:${micrometerTracingVersion}"
+
+        // Utilities
+        compileOnly "org.projectlombok:lombok:${lombokVersion}"
+        annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+        implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+        annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+        implementation 'com.google.guava:guava:33.0.0-jre'
+        implementation 'org.apache.commons:commons-lang3:3.14.0'
+        implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+        // Testing
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation 'org.springframework.kafka:spring-kafka-test'
+        testImplementation "org.testcontainers:junit-jupiter:${testcontainersVersion}"
+        testImplementation "org.testcontainers:postgresql:${testcontainersVersion}"
+        testImplementation "org.testcontainers:kafka:${testcontainersVersion}"
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += [
+            '-Amapstruct.defaultComponentModel=spring'
+        ]
+    }
+}
+
+// Common module
+project(':common') {
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+}
+
+// Cloud Adapters - Library modules, not applications
+project(':cloud-adapters:aws-adapter') {
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+}
+
+project(':cloud-adapters:gcp-adapter') {
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+}
+
+project(':cloud-adapters:azure-adapter') {
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+}
+
+project(':cloud-adapters:local-adapter') {
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+}
+
+// Identity Service
+project(':services:identity-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'identity-service'
+    }
+}
+
+// Wallet Service
+project(':services:wallet-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'wallet-service'
+    }
+}
+
+// Payment Service
+project(':services:payment-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'payment-service'
+    }
+}
+
+// Ledger Service
+project(':services:ledger-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'ledger-service'
+    }
+}
+
+// Risk Service
+project(':services:risk-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'risk-service'
+    }
+}
+
+// Notification Service
+project(':services:notification-service') {
+    dependencies {
+        implementation project(':common')
+    }
+    
+    bootJar {
+        archiveBaseName = 'notification-service'
+    }
+}

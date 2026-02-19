@@ -1,0 +1,47 @@
+# Azure Profile Configuration
+# Active when SPRING_PROFILES_ACTIVE=azure
+
+cloud:
+  provider: azure
+  adapter:
+    secrets: key-vault
+    messaging: service-bus
+    cache: redis-cache
+    observability: application-insights
+
+# Azure Configuration
+azure:
+  tenant-id: ${AZURE_TENANT_ID:}
+  keyvault:
+    uri: ${AZURE_KEYVAULT_URI:https://myvault.vault.azure.net/}
+    enabled: true
+  servicebus:
+    namespace: ${AZURE_SERVICEBUS_NAMESPACE:}
+
+# Redis (Azure Cache for Redis)
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl: ${REDIS_SSL:true}
+
+# Kafka (self-managed on AKS or Event Hubs)
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+# Database (Azure Database for PostgreSQL)
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payment_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+# Secrets from Azure Key Vault
+secrets:
+  jwt:
+    source: azure-key-vault
+    name: jwt-secret
+  database:
+    source: azure-key-vault
+    name: database-credentials

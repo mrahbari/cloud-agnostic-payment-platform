@@ -1,0 +1,17 @@
+rootProject.name = 'payment-platform'
+
+include 'common'
+
+// Cloud Adapters
+include 'cloud-adapters:aws-adapter'
+include 'cloud-adapters:gcp-adapter'
+include 'cloud-adapters:azure-adapter'
+include 'cloud-adapters:local-adapter'
+
+// Services
+include ':services:identity-service'
+include ':services:wallet-service'
+include ':services:payment-service'
+include ':services:ledger-service'
+include ':services:risk-service'
+include ':services:notification-service'
